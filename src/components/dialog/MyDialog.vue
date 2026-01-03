@@ -1,19 +1,19 @@
 <template>
   <div class="dialog">
     <div class="dialog-header">
-      <h3>友情提示</h3>
+      <!-- <h3>友情提示</h3> -->
+       <slot name="header"></slot>
       <span class="close">✖️</span>
     </div>
 
     <div class="dialog-content">
       <!-- 1. 在需要定制的位置，使用slot占位 -->
-      <slot></slot>
+      <slot name="content"></slot>
       <!-- 在slot标签内输入内容：默认显示内容 -->
-       <slot>this is a default content</slot>
+       <!-- <slot>this is a default content</slot> -->
     </div>
     <div class="dialog-footer">
-      <button>取消</button>
-      <button>确认</button>
+      <slot name="footer"></slot>
     </div>
   </div>
 </template>
