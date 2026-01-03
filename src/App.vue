@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>自定义指令</h1>
+    <h1 v-change>自定义指令</h1>
     <input v-focus ref="inp" type="text">
   </div>
 </template>
@@ -17,10 +17,16 @@ export default {
   // },
 
   //局部注册方法
+  //el : v-方法的调用者
   directives:{
     focus:{
       inserted(el){
         el.focus()
+      }
+    },
+    change:{
+      inserted(el){
+        el.innerHTML = '唱跳rap篮球'
       }
     }
   }
