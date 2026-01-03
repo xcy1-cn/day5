@@ -4,8 +4,6 @@
     <MyDialog>
       <!-- <div>你确认要删除么</div> -->
        <p>唱跳rap篮球</p>
-       <p>唱跳rap篮球</p>
-       <p>唱跳rap篮球</p>
     </MyDialog>
 
     <MyDialog>

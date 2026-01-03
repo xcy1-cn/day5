@@ -8,6 +8,8 @@
     <div class="dialog-content">
       <!-- 1. 在需要定制的位置，使用slot占位 -->
       <slot></slot>
+      <!-- 在slot标签内输入内容：默认显示内容 -->
+       <slot>this is a default content</slot>
     </div>
     <div class="dialog-footer">
       <button>取消</button>
