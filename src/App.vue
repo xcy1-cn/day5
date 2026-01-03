@@ -1,25 +1,21 @@
 <template>
   <div class="table-case">
-    <table class="my-table">
-      <thead>
-        <tr>
-          <th>编号</th>
-          <th>图片</th>
-          <th>名称</th>
-          <th width="100px">标签</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="(e, i) in goods" :key="e.id"> 
-          <td>{{101 + i}}</td>
-          <td><img :src="e.picture" /></td>
-          <td>{{e.name}}</td>
-          <td>
-            <MyTag v-model="e.tag"></MyTag>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <MyTable :data="goods">
+      <template #head>
+        <th>编号</th>
+        <th>图片</th>
+        <th>名称</th>
+        <th width="100px">标签</th>
+      </template>
+      <template #body="{e, i}">
+        <td>{{ 101 + i }}</td>
+        <td><img :src="e.picture" /></td>
+        <td>{{ e.name }}</td>
+        <td>
+          <MyTag v-model="e.tag"></MyTag>
+        </td>
+      </template>
+    </MyTable>
   </div>
 </template>
 
@@ -55,7 +51,11 @@
 
 
   import MyTag from './components/example/MyTag.vue';
+  import MyTable from './components/example/MyTable.vue';    
 export default {
+  provide:{
+
+  },
   name: 'TableCase',
   data() {
     return {
@@ -70,7 +70,8 @@ export default {
     }
   },
   components:{
-    MyTag
+    MyTag,
+    MyTable
   }
 }
 </script>
@@ -86,44 +87,6 @@ export default {
     height: 100px;
     object-fit: contain;
     vertical-align: middle;
-  }
-}
-
-.my-table {
-  width: 100%;
-  border-spacing: 0;
-
-  img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    vertical-align: middle;
-  }
-
-  th {
-    background: #f5f5f5;
-    border-bottom: 2px solid #069;
-  }
-
-  td {
-    border-bottom: 1px dashed #ccc;
-  }
-
-  td,
-  th {
-    text-align: center;
-    padding: 10px;
-    transition: all .5s;
-
-    &.red {
-      color: red;
-    }
-  }
-
-  .none {
-    height: 100px;
-    line-height: 100px;
-    color: #999;
   }
 }
 
