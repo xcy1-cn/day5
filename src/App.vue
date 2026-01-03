@@ -1,56 +1,131 @@
 <template>
-  <div>
-    <!-- <MyTable :data="list">
-      <button>删除</button>
-    </MyTable>
-
-    <MyTable :data="list2">
-      <button>查看</button>
-    </MyTable> -->
-
-    <MyTable :data="list">
-      <template #slot2="obj">
-        <button @click="del(obj.row.id)">删除</button>
-      </template>
-    </MyTable>
-
-    <MyTable :data="list2">
-      <template #slot2="{row, msg}">
-      <button @click="show(row)">{{msg}}</button>
-      </template>
-    </MyTable>
+  <div class="table-case">
+    <table class="my-table">
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>图片</th>
+          <th>名称</th>
+          <th width="100px">标签</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(e, i) in goods" :key="e.id"> 
+          <td>{{101 + i}}</td>
+          <td><img :src="e.picture" /></td>
+          <td>{{e.name}}</td>
+          <td>
+            <MyTag v-model="e.tag"></MyTag>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
+
 <script>
-import MyTable from './components/scope-slot/MyTable.vue';
+  // my-tag 标签组件的封装
+// 1. 创建组件 - 初始化
+// 2. 实现功能
+//    (1) 双击显示，并且自动聚焦
+//        v-if v-else @dbclick 操作 isEdit
+//        自动聚焦：
+//        1. $nextTick => $refs 获取到dom，进行focus获取焦点
+//        2. 封装v-focus指令
+
+//    (2) 失去焦点，隐藏输入框
+//        @blur 操作 isEdit 即可
+
+//    (3) 回显标签信息
+//        回显的标签信息是父组件传递过来的
+//        v-model实现功能 (简化代码)  v-model => :value 和 @input
+//        组件内部通过props接收, :value设置给输入框
+
+//    (4) 内容修改了，回车 => 修改标签信息
+//        @keyup.enter, 触发事件 $emit('input', e.target.value)
+
+// ---------------------------------------------------------------------
+
+// my-table 表格组件的封装
+// 1. 数据不能写死，动态传递表格渲染的数据  props
+// 2. 结构不能写死 - 多处结构自定义 【具名插槽】
+//    (1) 表头支持自定义
+//    (2) 主体支持自定义
+
+
+  import MyTag from './components/example/MyTag.vue';
 export default {
+  name: 'TableCase',
   data() {
     return {
-      list: [
-        { id: 1, name: '张小花', age: 18 },
-        { id: 2, name: '孙大明', age: 19 },
-        { id: 3, name: '刘德忠', age: 17 },
-      ],
-      list2: [
-        { id: 1, name: '赵小云', age: 18 },
-        { id: 2, name: '刘蓓蓓', age: 19 },
-        { id: 3, name: '姜肖泰', age: 17 },
+      // text: 为了测试标签的交互数据测试
+      // text: 'bottom',
+      goods: [
+        { id: 101, picture: 'https://yanxuan-item.nosdn.127.net/f8c37ffa41ab1eb84bff499e1f6acfc7.jpg', name: '梨皮朱泥三绝清代小品壶经典款紫砂壶', tag: '茶具' },
+        { id: 102, picture: 'https://yanxuan-item.nosdn.127.net/221317c85274a188174352474b859d7b.jpg', name: '全防水HABU旋钮牛皮户外徒步鞋山宁泰抗菌', tag: '男鞋' },
+        { id: 103, picture: 'https://yanxuan-item.nosdn.127.net/cd4b840751ef4f7505c85004f0bebcb5.png', name: '毛茸茸小熊出没，儿童羊羔绒背心73-90cm', tag: '儿童服饰' },
+        { id: 104, picture: 'https://yanxuan-item.nosdn.127.net/56eb25a38d7a630e76a608a9360eec6b.jpg', name: '基础百搭，儿童套头针织毛衣1-9岁', tag: '儿童服饰' },
       ]
     }
   },
-  methods: {
-    del(id) {
-      console.log(id);
-      this.list = this.list.filter(item => item.id !== id)
-    },
-    show(row) {
-      // console.log(row);
-      alert(`姓名：${row.name}; 年纪：${row.age}`)
-    }
-  },
-  components: {
-    MyTable
+  components:{
+    MyTag
   }
 }
 </script>
+
+<style lang="less" scoped>
+  // npm i less less-loader
+.table-case {
+  width: 1000px;
+  margin: 50px auto;
+
+  img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    vertical-align: middle;
+  }
+}
+
+.my-table {
+  width: 100%;
+  border-spacing: 0;
+
+  img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #f5f5f5;
+    border-bottom: 2px solid #069;
+  }
+
+  td {
+    border-bottom: 1px dashed #ccc;
+  }
+
+  td,
+  th {
+    text-align: center;
+    padding: 10px;
+    transition: all .5s;
+
+    &.red {
+      color: red;
+    }
+  }
+
+  .none {
+    height: 100px;
+    line-height: 100px;
+    color: #999;
+  }
+}
+
+
+</style>
