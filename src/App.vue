@@ -1,12 +1,13 @@
 <template>
   <div>
     <div class="footer_wrap">
-      <a href="javascript:;">发现音乐</a>
-      <a href="javascript:;">我的音乐</a>
-      <a href="javascript:;">朋友</a>
+      <a href="/#/Find">发现音乐</a>
+      <a href="/#/MyMusic">我的音乐</a>
+      <a href="/#/Friend">朋友</a>
     </div>
     <div class="top">
-
+      <!-- router output: 路由信息的出口，路径资源展示的标签 -->
+      <router-view></router-view>
     </div>
   </div>
 </template>
