@@ -1,50 +1,56 @@
 <template>
   <div>
-    <!-- 2. 在使用组件时，组件标签内填入内容 -->
-    <!-- <MyDialog><p>唱跳rap篮球</p></MyDialog>
-    <MyDialog></MyDialog> -->
+    <!-- <MyTable :data="list">
+      <button>删除</button>
+    </MyTable>
 
-    <!-- 定制具名slot -->
-     <!-- 1.直接写v-slot： -->
-    <MyDialog>
-      <template v-slot:header>
-        <h3>友情提示</h3>
-      </template>
-      <template v-slot:content>
-        <div>唱跳rap篮球</div>
-      </template>
-      <template v-slot:footer>
-        <button>确认</button>
-        <button>取消</button>
-      </template>
-    </MyDialog>
+    <MyTable :data="list2">
+      <button>查看</button>
+    </MyTable> -->
 
-    <!-- 2.# === v-slot: -->
-    <MyDialog>
-      <template #content>
-        <div>唱跳rap篮球</div>
+    <MyTable :data="list">
+      <template #slot2="obj">
+        <button @click="del(obj.row.id)">删除</button>
       </template>
-    </MyDialog>
-    
+    </MyTable>
+
+    <MyTable :data="list2">
+      <template #slot2="{row, msg}">
+      <button @click="show(row)">{{msg}}</button>
+      </template>
+    </MyTable>
   </div>
 </template>
 
 <script>
-import MyDialog from './components/dialog/MyDialog.vue';
+import MyTable from './components/scope-slot/MyTable.vue';
 export default {
   data() {
     return {
-
+      list: [
+        { id: 1, name: '张小花', age: 18 },
+        { id: 2, name: '孙大明', age: 19 },
+        { id: 3, name: '刘德忠', age: 17 },
+      ],
+      list2: [
+        { id: 1, name: '赵小云', age: 18 },
+        { id: 2, name: '刘蓓蓓', age: 19 },
+        { id: 3, name: '姜肖泰', age: 17 },
+      ]
+    }
+  },
+  methods: {
+    del(id) {
+      console.log(id);
+      this.list = this.list.filter(item => item.id !== id)
+    },
+    show(row) {
+      // console.log(row);
+      alert(`姓名：${row.name}; 年纪：${row.age}`)
     }
   },
   components: {
-    MyDialog
+    MyTable
   }
 }
 </script>
-
-<style>
-body {
-  background-color: #b3b3b3;
-}
-</style>
