@@ -2,7 +2,7 @@
   <div class="dialog">
     <div class="dialog-header">
       <!-- <h3>友情提示</h3> -->
-       <slot name="header"></slot>
+      <slot name="header"></slot>
       <span class="close">✖️</span>
     </div>
 
@@ -10,7 +10,7 @@
       <!-- 1. 在需要定制的位置，使用slot占位 -->
       <slot name="content"></slot>
       <!-- 在slot标签内输入内容：默认显示内容 -->
-       <!-- <slot>this is a default content</slot> -->
+      <!-- <slot>this is a default content</slot> -->
     </div>
     <div class="dialog-footer">
       <slot name="footer"></slot>
@@ -20,7 +20,7 @@
 
 <script>
 export default {
-  data () {
+  data() {
     return {
 
     }
@@ -33,6 +33,7 @@ export default {
   margin: 0;
   padding: 0;
 }
+
 .dialog {
   width: 470px;
   height: 230px;
@@ -41,6 +42,7 @@ export default {
   margin: 40px auto;
   border-radius: 5px;
 }
+
 .dialog-header {
   height: 70px;
   line-height: 70px;
@@ -48,21 +50,25 @@ export default {
   border-bottom: 1px solid #ccc;
   position: relative;
 }
+
 .dialog-header .close {
   position: absolute;
   right: 0px;
   top: 0px;
   cursor: pointer;
 }
+
 .dialog-content {
   height: 80px;
   font-size: 18px;
   padding: 15px 0;
 }
+
 .dialog-footer {
   display: flex;
   justify-content: flex-end;
 }
+
 .dialog-footer button {
   width: 65px;
   height: 35px;
@@ -73,6 +79,7 @@ export default {
   margin-left: 10px;
   border-radius: 3px;
 }
+
 .dialog-footer button:last-child {
   background-color: #007acc;
   color: #fff;

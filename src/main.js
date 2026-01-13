@@ -8,10 +8,18 @@ import Friend from './views/Friend.vue'
 
 Vue.use(VueRouter)
 const router = new VueRouter({
-  routes:[
-    {path: '/Find', component: Find},
-    {path: '/MyMusic',component: MyMusic},
-    {path: '/Friend',component: Friend},
+  routes: [{
+      path: '/Find',
+      component: Find
+    },
+    {
+      path: '/MyMusic',
+      component: MyMusic
+    },
+    {
+      path: '/Friend',
+      component: Friend
+    },
   ]
 })
 

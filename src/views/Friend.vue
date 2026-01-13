@@ -1,10 +1,9 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
     <div>
-        <p>friend</p>
-        <p>friend</p>
-        <p>friend</p>
-        <p>friend</p>
+      <p>friend</p>
+      <p>friend</p>
+      <p>friend</p>
     </div>
 </template>
 
@@ -13,3 +12,6 @@ export default {
 
 }
 </script>
+<style>
+    
+</style>
